@@ -4,6 +4,8 @@
 只在講者講到某件事的段落之後插入對應的 GIF、一行「看什麼」，以及需要時的小字「轉錄者註」。
 輸出到 ../狹義相對論1_逐字稿與演示導讀.html，GIF 用相對路徑 04_演示/rNN_*.gif，所以網頁要和 04_演示 放在一起。
 
+另外把 ../05_板書 的 13 段板書復現插在講完該段內容的段落之後，開頭放板書逐步動畫（段落表讀自 05_板書/board.py）。
+
 執行（在本資料夾）：python build_guide.py
 """
 import html
@@ -105,6 +107,10 @@ CSS = """
     figure.demo .note::before { content: "轉錄者註："; font-weight: bold; color: #8a6d3b; }
     figure.demo .files { display: block; margin-top: 0.3em; font-size: 0.78em; color: #888; }
     ol.demo-index { font-size: 0.92em; }
+    figure.board { border-left-color: #2e7d6b; background: #f4f9f7; }
+    figure.board .tag { color: #2e7d6b; }
+    figure.board img { max-height: 26em; object-fit: contain; }
+    figure.overview { border-left-color: #2e7d6b; background: #f4f9f7; }
     @media (max-width: 600px) { figure.demo { padding: 0.5em; } }
 """
 
@@ -118,6 +124,27 @@ def figure(i, stem, title, watch, note):
             f'<span class="files">程式：04_演示/{stem}.py</span></figcaption>\n</figure>')
 
 
+BOARD_DIR = os.path.join(ROOT, "05_板書")
+
+
+def load_board():
+    """讀 05_板書/board.py 的段落表（名稱、對照截圖、逐字稿範圍、說明）。"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("board", os.path.join(BOARD_DIR, "board.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.SECTIONS
+
+
+def board_figure(k, name, ts, note):
+    end = ts.split("–")[1]
+    return (f'<figure class="demo board" id="b{k:02d}">\n'
+            f'<a href="05_板書/img/sec_{k:02d}.png"><img src="05_板書/img/sec_{k:02d}.png" alt="板書復現 {k:02d}：{html.escape(name)}" loading="lazy"></a>\n'
+            f'<figcaption><span class="tag">板書 {k:02d}｜{html.escape(name)}</span>'
+            f'<span class="watch">{html.escape(note)}</span>'
+            f'<span class="files">依影片截圖重畫，講到 {ts} 時寫下；和截圖並排對照見 05_板書/板書復現.html#s{k:02d}</span></figcaption>\n</figure>')
+
+
 def build():
     src = open(SRC, encoding="utf8").read()
     out = src
@@ -129,7 +156,13 @@ def build():
     out = re.sub(r"(<h1[^>]*>)基礎狹義相對論\s+1｜完整逐字稿（連續行文版・第三版）(</h1>)",
                  r"\1基礎狹義相對論 1｜逐字稿與演示導讀\2", out, count=1)
     intro = ('<p>本頁是第三版逐字稿，正文一字未改、順序不動。講者講到某件事的段落之後，插入一段對應的演示動畫（共 25 段），'
-             '附一行「看什麼」。小字「轉錄者註」是整理者的補充或更正，不是講者的話。點動畫可以看原尺寸。</p>')
+             '附一行「看什麼」。小字「轉錄者註」是整理者的補充或更正，不是講者的話。點動畫可以看原尺寸。</p>\n'
+             '<p>綠色框是課堂板書的復現（共 13 段）：依影片截圖把講者在電子白板上寫的東西重畫出來，放在講完那段內容的段落之後。'
+             '下面的動畫是整面白板依時間逐步寫出來的過程。</p>\n'
+             '<figure class="demo overview" id="board"><a href="05_板書/板書_全貌.png"><img src="05_板書/板書_逐步.gif" alt="板書逐步出現的動畫" loading="lazy"></a>'
+             '<figcaption><span class="tag">板書全貌｜白板逐步寫出來的過程</span>'
+             '<span class="watch">每一格是一張截圖的時刻，下方字幕標出主題與對應的逐字稿段落；點動畫看課程結束時的全貌圖。</span>'
+             '<span class="files">程式：05_板書/board.py</span></figcaption></figure>')
     out, n = re.subn(r"(<blockquote>\s*<p>.*?</p>)", lambda m: m.group(1) + "\n" + intro, out, count=1, flags=re.S)
     assert n == 1
     out = out.replace("</style>", CSS + "  </style>", 1)
@@ -140,9 +173,17 @@ def build():
         out, n = pat.subn(lambda m: m.group(1) + "\n" + figure(i, stem, title, watch, note), out, count=1)
         assert n == 1, ts
         inserted.append(ts)
+    # 板書復現：放在講完那段內容的段落之後（比演示晚插入，所以緊貼段落、排在演示前面）
+    for k, (name, rep, ts, note) in BOARD.items():
+        end = ts.split("–")[1]
+        pat = re.compile(r'(<p><strong>\[' + re.escape(end) + r'\]</strong>.*?</p>)', re.S)
+        out, n = pat.subn(lambda m: m.group(1) + "\n" + board_figure(k, name, ts, note), out, count=1)
+        assert n == 1, end
     # 文末加演示索引（屬於補充，放在最後，不影響正文順序）
     items = "\n".join(f'<li><a href="#{d[1][:3]}">{d[1][:3]}　{html.escape(d[2])}</a>（{d[0]} 之後）</li>' for d in DEMOS)
     index = f'<h2 id="演示索引">附：演示索引</h2>\n<ol class="demo-index">\n{items}\n</ol>\n'
+    bitems = "\n".join(f'<li><a href="#b{k:02d}">板書 {k:02d}　{html.escape(v[0])}</a>（{v[2].split("–")[1]} 之後）</li>' for k, v in BOARD.items())
+    index += f'<h2 id="板書索引">附：板書索引</h2>\n<ol class="demo-index">\n{bitems}\n</ol>\n'
     out = out.replace("</body>", index + "</body>", 1)
     open(OUT, "w", encoding="utf8", newline="\n").write(out)
     return src, out
@@ -153,20 +194,23 @@ def check(src, out):
     para = lambda s: re.findall(r'<p><strong>\[(\d\d:\d\d:\d\d)\]</strong> (.*?)</p>', s, re.S)
     assert para(src) == para(out), "逐字稿正文或順序被改動"
     heads = lambda s: re.findall(r"<h2[^>]*>(.*?)</h2>", s, re.S)
-    assert heads(out)[:-1] == heads(src), "章節標題被改動"
+    assert heads(out)[:-2] == heads(src), "章節標題被改動"
     figs = re.findall(r'<figure class="demo" id="(r\d\d)">', out)
     assert figs == [d[1][:3] for d in DEMOS], "演示的順序不對"
     srcs = re.findall(r'<img src="([^"]+)"', out)
-    assert len(srcs) == 25 and all(os.path.exists(os.path.join(ROOT, p)) for p in srcs)
+    assert len(srcs) == 25 + len(BOARD) + 1 and all(os.path.exists(os.path.join(ROOT, p)) for p in srcs)
+    boards = re.findall(r'<figure class="demo board" id="b(\d\d)">', out)
+    assert [int(b) for b in boards] == sorted(BOARD), "板書的順序不對"
     # 演示的時間順序與正文順序一致
     order = [ts for ts, _ in para(src)]
     pos = [order.index(d[0]) for d in DEMOS]
     assert pos == sorted(pos), "演示沒有依正文順序排列"
     print(f"正文 {len(para(out))} 段與第三版完全相同；{len(figs)} 段演示依正文順序插入；GIF 全部存在；"
-          f"轉錄者註 {sum(1 for d in DEMOS if d[4])} 則")
+          f"轉錄者註 {sum(1 for d in DEMOS if d[4])} 則；板書復現 {len(boards)} 段＋逐步動畫")
 
 
 if __name__ == "__main__":
+    BOARD = load_board()
     s, o = build()
     check(s, o)
     print("已輸出", os.path.relpath(OUT, ROOT))
