@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-TW" xml:lang="zh-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>基礎狹義相對論 1｜嚴謹修訂講義</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  :root{color-scheme:light;--ink:#202b37;--accent:#225472}html{background:#f2f5f7}body{box-sizing:border-box;font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;max-width:940px;margin:28px auto;padding:44px 64px;background:white;color:var(--ink);line-height:1.9;font-size:17px;box-shadow:0 2px 18px #20304013}h1,h2,h3,h4{line-height:1.4;color:#193a51}h1{font-size:2em;border-bottom:3px solid #225472;padding-bottom:.5em}h2{font-size:1.55em;margin-top:2.1em;border-bottom:1px solid #d6e0e7;padding-bottom:.35em}h3{font-size:1.2em;margin-top:1.6em}p{margin:.8em 0}blockquote{margin:1.2em 0;padding:.65em 1.15em;border-left:4px solid #8baebf;background:#f1f6f9}a{color:#225472;text-decoration:none}a:hover{text-decoration:underline}nav{padding:1em 1.4em;background:#f6f8fa;border:1px solid #d9e3eb;border-radius:6px}nav ul{padding-left:1.4em}table{border-collapse:collapse;width:100%;font-size:.91em;margin:1em 0}td,th{border:1px solid #d7e0e6;padding:8px 10px;text-align:left;vertical-align:top}th{background:#e9eff3}tr:nth-child(even){background:#fafbfc}math{font-family:'Cambria Math','STIX Two Math',math}math[display=block]{margin:1.1em auto;overflow-x:auto;max-width:100%}.subtitle{color:#4e6372;font-size:1.1em}em{color:#536576} @media(max-width:720px){body{margin:0;padding:20px 18px;font-size:16px}table{display:block;overflow-x:auto}}@media print{html,body{background:white;box-shadow:none;margin:0;padding:0;max-width:none;font-size:11pt}h2,h3{break-after:avoid}table,math[display=block]{break-inside:avoid}nav{break-after:page}}
+
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">基礎狹義相對論 1</h1>
+<p class="subtitle">從以太假說到時空的洛侖茲結構｜嚴謹修訂講義</p>
+</header>
+<nav id="TOC" role="doc-toc" aria-label="課程目錄">
+<ul>
+<li><a href="#狹義相對論的起點光與以太"
+id="toc-狹義相對論的起點光與以太">1. 狹義相對論的起點：光與以太</a></li>
+<li><a href="#伽利略轉換與-michelsonmorley-實驗"
+id="toc-伽利略轉換與-michelsonmorley-實驗">2. 伽利略轉換與
+Michelson–Morley 實驗</a></li>
+<li><a href="#奧卡姆剃刀與理論的可檢驗性"
+id="toc-奧卡姆剃刀與理論的可檢驗性">3.
+奧卡姆剃刀與理論的可檢驗性</a></li>
+<li><a href="#maxwell-方程與光速不變" id="toc-maxwell-方程與光速不變">4.
+Maxwell 方程與光速不變</a></li>
+<li><a href="#慣性參考系與狹義相對論的公設"
+id="toc-慣性參考系與狹義相對論的公設">5.
+慣性參考系與狹義相對論的公設</a></li>
+<li><a href="#什麼是相對什麼是不變" id="toc-什麼是相對什麼是不變">6.
+什麼是相對？什麼是不變？</a></li>
+<li><a href="#洛侖茲轉換數學推導編者補充"
+id="toc-洛侖茲轉換數學推導編者補充">7.
+洛侖茲轉換：數學推導（編者補充）</a></li>
+<li><a href="#同時性的相對性火車思想實驗"
+id="toc-同時性的相對性火車思想實驗">8.
+同時性的相對性：火車思想實驗</a></li>
+<li><a href="#什麼是時間時鐘事件與同步"
+id="toc-什麼是時間時鐘事件與同步">9.
+什麼是時間？時鐘、事件與同步</a></li>
+<li><a href="#時間膨脹固有時間與雙生子悖論"
+id="toc-時間膨脹固有時間與雙生子悖論">10.
+時間膨脹、固有時間與雙生子悖論</a></li>
+<li><a href="#長度收縮橫向不變性與慣性運動"
+id="toc-長度收縮橫向不變性與慣性運動">11.
+長度收縮、橫向不變性與慣性運動</a></li>
+<li><a href="#統整相對量不變量與因果結構"
+id="toc-統整相對量不變量與因果結構">12.
+統整：相對量、不變量與因果結構</a></li>
+<li><a href="#附錄-a.-原課程的重要用語與物理校訂"
+id="toc-附錄-a.-原課程的重要用語與物理校訂">附錄 A.
+原課程的重要用語與物理校訂</a></li>
+<li><a href="#附錄-b.-自我檢驗與計算練習編者補充"
+id="toc-附錄-b.-自我檢驗與計算練習編者補充">附錄 B.
+自我檢驗與計算練習（編者補充）</a></li>
+<li><a href="#延伸閱讀" id="toc-延伸閱讀">延伸閱讀</a></li>
+</ul>
+</nav>
+<blockquote>
+<p><strong>編輯說明</strong>：本文依據使用者提供的《基礎狹義相對論
+1》逐字稿（00:00:01–00:49:57）改寫，保留課程的主要問題、思想實驗與論證方向，刪除贅詞、無關對話及課務安排。每章標明對應原始影片時間。公式、完整推導及校訂說明為編者補充，不代表講者已在影片中逐一講授。特別是洛侖茲轉換的完整推導，原課程於結尾僅提及，並未實際展開。未重新核對音訊。</p>
+</blockquote>
+<h2 id="狹義相對論的起點光與以太">1. 狹義相對論的起點：光與以太</h2>
+<p><em>原課程 00:00:01–00:02:21</em></p>
+<p>狹義相對論（special
+relativity）研究平直時空中的物理定律，以及不同慣性參考系對同一物理事件的描述如何互相轉換。相對於廣義相對論，它不描述由重力造成的時空曲率；但平直時空中的加速運動仍然可以在狹義相對論內處理，因此不能將「狹義」理解為只適用於等速度運動的物體。</p>
+<p>十九世紀，波動理論通常以介質中的振盪為出發點：聲波需要物質介質，水波涉及流體的運動。既然光具有波動性，自然產生了一個問題：光是否也需要介質？當時被提出的假想介質稱為光以太（luminiferous
+ether）。</p>
+<p>以太必須滿足看似衝突的條件：一方面要能支持高速橫波，另一方面又必須容許天體穿越而不產生明顯阻力。如果把它視為普通的彈性固體，橫波速率可寫成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mi>G</mi><mi>ρ</mi></mfrac></msqrt><mo>,</mo></mrow><annotation encoding="application/x-tex">c_{\mathrm{wave}}=\sqrt{\frac{G}{\rho}},</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>
+是剪切模數、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+是質量密度。這個類比說明，高波速取決於彈性模數與密度之比，而不能僅由「介質很緻密」或「很重」推出。真空電磁波也不需要這類機械介質。</p>
+<p>若以太具有一個特別的靜止參考系，地球在其中運動便可能產生所謂的「以太風」。這提供了一個可以檢驗的物理預測：沿不同方向傳播的光，在相對以太運動的實驗裝置中，是否具有不同的往返傳播時間？</p>
+<h2 id="伽利略轉換與-michelsonmorley-實驗">2. 伽利略轉換與
+Michelson–Morley 實驗</h2>
+<p><em>原課程 00:02:23–00:08:05</em></p>
+<h3 id="古典力學中的時空轉換">2.1 古典力學中的時空轉換</h3>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+為月台參考系，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+為以速度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math>
+方向運動的火車參考系。假設兩系原點在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>t</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=t&#39;=0</annotation></semantics></math>
+時重合，且座標軸平行。伽利略轉換（Galilean transformation）為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>y</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>z</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>z</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>t</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>t</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+x&#39;&amp;=x-vt, &amp; y&#39;&amp;=y, &amp; z&#39;&amp;=z, &amp; t&#39;&amp;=t.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>若粒子在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+中的速度為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mi>d</mi><mi>x</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">u_x=dx/dt</annotation></semantics></math>，則</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><msub><mi>′</mi><mi>x</mi></msub><mo>=</mo><msub><mi>u</mi><mi>x</mi></msub><mo>−</mo><mi>v</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><msub><mi>′</mi><mi>x</mi></msub><mo>=</mo><msub><mi>a</mi><mi>x</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">u&#39;_x=u_x-v,\qquad a&#39;_x=a_x.</annotation></semantics></math></p>
+<p>伽利略轉換假定時間在所有慣性系中皆相同，因此兩個事件若在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+中同時發生，在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+中也同時發生。這種絕對時間觀是古典力學的結構之一。</p>
+<p>如果光在以太靜止系中的速率為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，套用伽利略速度轉換後，在沿以太運動的實驗裝置中，順向與逆向光的速率將分別為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">c-v</annotation></semantics></math>
+與
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">c+v</annotation></semantics></math>（此處為正的速率量值）。這不是狹義相對論的光速轉換，而是古典以太模型的預測。</p>
+<h3 id="兩條干涉儀光路的傳播時間">2.2 兩條干涉儀光路的傳播時間</h3>
+<p>考慮理想化 Michelson 干涉儀，兩臂長度皆為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math>，裝置相對以太以速率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+運動。先假設裝置沒有因運動發生形變。</p>
+<p>平行於運動方向的光束，去程與回程時間相加：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>t</mi><mo>∥</mo></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mo>ℓ</mo><mrow><mi>c</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mo>+</mo><mfrac><mo>ℓ</mo><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo><mi>c</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo></mrow><mi>c</mi></mfrac><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+t_{\parallel}&amp;=\frac{\ell}{c-v}+\frac{\ell}{c+v}\\
+&amp;=\frac{2\ell c}{c^2-v^2}\\
+&amp;=\frac{2\ell}{c}\frac{1}{1-\beta^2},
+\end{aligned}
+</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mi>v</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\beta=v/c</annotation></semantics></math>。</p>
+<p>垂直於運動方向的光束必須追上隨裝置移動的反射鏡。在以太靜止系中，光的橫向速度分量為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{c^2-v^2}</annotation></semantics></math>，由畢氏定理得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mo>⊥</mo></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo></mrow><msqrt><mrow><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo></mrow><mi>c</mi></mfrac><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">t_{\perp}=\frac{2\ell}{\sqrt{c^2-v^2}}=\frac{2\ell}{c}\frac{1}{\sqrt{1-\beta^2}}.</annotation></semantics></math></p>
+<p>當
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≪</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">v\ll c</annotation></semantics></math>
+時，利用二項式展開：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>t</mi><mo>∥</mo></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo></mrow><mi>c</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>β</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>β</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>t</mi><mo>⊥</mo></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo></mrow><mi>c</mi></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mfrac displaystyle="false"><mn>1</mn><mn>2</mn></mfrac><msup><mi>β</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>β</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+t_{\parallel}&amp;=\frac{2\ell}{c}(1+\beta^2+O(\beta^4)),\\
+t_{\perp}&amp;=\frac{2\ell}{c}(1+\tfrac12\beta^2+O(\beta^4)).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>故兩光路的時間差為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><msub><mi>t</mi><mo>∥</mo></msub><mo>−</mo><msub><mi>t</mi><mo>⊥</mo></msub><mo>=</mo><mfrac><mo>ℓ</mo><mi>c</mi></mfrac><msup><mi>β</mi><mn>2</mn></msup><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mo>ℓ</mo><mi>c</mi></mfrac><msup><mi>β</mi><mn>4</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta t=t_{\parallel}-t_{\perp}=\frac{\ell}{c}\beta^2+O\left(\frac{\ell}{c}\beta^4\right).</annotation></semantics></math></p>
+<p>若光源頻率為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>，旋轉儀器
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>90</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">90^\circ</annotation></semantics></math>
+會交換兩臂相對以太風的方向。在此簡化模型下，預期干涉相位改變的量值為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>δ</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≃</mo><mn>4</mn><mi>π</mi><mi>ν</mi><mfrac><mo>ℓ</mo><mi>c</mi></mfrac><msup><mi>β</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">|\delta\phi|\simeq 4\pi\nu\frac{\ell}{c}\beta^2.</annotation></semantics></math></p>
+<p>以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>c</mi><mi>/</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">\lambda=c/\nu</annotation></semantics></math>
+表示波長，預期條紋位移（以一個條紋間距為單位）為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><mi>δ</mi><mi>ϕ</mi><mo stretchy="true" form="postfix">|</mo></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>≃</mo><mfrac><mrow><mn>2</mn><mo>ℓ</mo></mrow><mi>λ</mi></mfrac><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">N=\frac{|\delta\phi|}{2\pi}\simeq\frac{2\ell}{\lambda}\frac{v^2}{c^2}.</annotation></semantics></math></p>
+<p>1887 年 Michelson–Morley
+實驗並未觀測到簡單靜止以太模型所預期的條紋位移。這並非「完全沒有干涉條紋」：干涉條紋本來就存在，關鍵在於轉動儀器時未發現預期大小的方向依賴位移。</p>
+<h3 id="為何單一實驗不能排除所有以太模型">2.3
+為何單一實驗不能排除所有以太模型？</h3>
+<p>Lorentz–FitzGerald
+收縮假說提出：相對以太運動的物體，沿運動方向的長度從
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>ℓ</mo><mn>0</mn></msub><annotation encoding="application/x-tex">\ell_0</annotation></semantics></math>
+變成</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>ℓ</mo><mo>∥</mo></msub><mo>=</mo><msub><mo>ℓ</mo><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell_{\parallel}=\ell_0\sqrt{1-\beta^2}.</annotation></semantics></math></p>
+<p>代回平行臂的傳播時間，得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mo>∥</mo></msub><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mo>ℓ</mo><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></mrow></msqrt></mrow><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><msub><mo>ℓ</mo><mn>0</mn></msub></mrow><mrow><mi>c</mi><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><msub><mi>t</mi><mo>⊥</mo></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">t_{\parallel}=\frac{2\ell_0\sqrt{1-\beta^2}}{c(1-\beta^2)}=\frac{2\ell_0}{c\sqrt{1-\beta^2}}=t_{\perp}.</annotation></semantics></math></p>
+<p>於是預期的時間差消失。這說明實驗排除的是一組具體假設的組合，而非邏輯上所有可能的以太理論。經適當設計、與狹義相對論具有相同可觀測預測的以太模型，不能僅靠這個實驗區分。</p>
+<h2 id="奧卡姆剃刀與理論的可檢驗性">3. 奧卡姆剃刀與理論的可檢驗性</h2>
+<p><em>原課程 00:08:09–00:11:49</em></p>
+<p>課堂提出的核心問題是：如果引入以太之後，仍必須另加收縮等假設才能使理論符合觀測，且以太的絕對運動狀態不能獨立測得，那麼保留以太是否能增加解釋力？</p>
+<p>奧卡姆剃刀（Occam’s
+razor）的精神是，在解釋力與可檢驗預測相當的前提下，不必引入無用的額外假設。它不是證明某種實體不存在的定理，也不能保證假設較少的理論必定正確。</p>
+<p>愛因斯坦的方案不要求光以機械介質傳播，亦不賦予任何慣性參考系特殊地位。狹義相對論的優勢在於以一組統一的時空變換描述電磁與力學現象，而非針對特定實驗分別加入修正。真正決定理論適用性的仍是可檢驗的物理預測與實驗結果。</p>
+<h2 id="maxwell-方程與光速不變">4. Maxwell 方程與光速不變</h2>
+<p><em>原課程 00:11:54–00:14:08；00:18:55–00:20:46</em></p>
+<h3 id="真空電磁波的推導">4.1 真空電磁波的推導</h3>
+<p>在無自由電荷及電流的真空中，SI 制 Maxwell 方程為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>∇</mi><mo>⋅</mo><mi>𝐄</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>∇</mi><mo>⋅</mo><mi>𝐁</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>∇</mi><mo>×</mo><mi>𝐄</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><msub><mi>∂</mi><mi>t</mi></msub><mi>𝐁</mi><mo>,</mo></mtd><mtd columnalign="right" style="text-align: right"><mi>∇</mi><mo>×</mo><mi>𝐁</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>ε</mi><mn>0</mn></msub><msub><mi>∂</mi><mi>t</mi></msub><mi>𝐄</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\nabla\cdot\mathbf E&amp;=0, &amp; \nabla\cdot\mathbf B&amp;=0,\\
+\nabla\times\mathbf E&amp;=-\partial_t\mathbf B, &amp; \nabla\times\mathbf B&amp;=\mu_0\varepsilon_0\partial_t\mathbf E.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>對 Faraday 定律取旋度，使用向量恆等式</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∇</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><mo>×</mo><mi>𝐄</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>∇</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>∇</mi><mo>⋅</mo><mi>𝐄</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msup><mi>∇</mi><mn>2</mn></msup><mi>𝐄</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E,</annotation></semantics></math></p>
+<p>可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msup><mi>∇</mi><mn>2</mn></msup><mi>𝐄</mi><mo>=</mo><mi>−</mi><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>ε</mi><mn>0</mn></msub><msubsup><mi>∂</mi><mi>t</mi><mn>2</mn></msubsup><mi>𝐄</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">-\nabla^2\mathbf E=-\mu_0\varepsilon_0\partial_t^2\mathbf E.</annotation></semantics></math></p>
+<p>因此電場與磁場分別滿足波動方程：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>∇</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><msup><mi>c</mi><mn>2</mn></msup></mfrac><msubsup><mi>∂</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝐄</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>∇</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><msup><mi>c</mi><mn>2</mn></msup></mfrac><msubsup><mi>∂</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝐁</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\left(\nabla^2-\frac{1}{c^2}\partial_t^2\right)\mathbf E&amp;=0,\\
+\left(\nabla^2-\frac{1}{c^2}\partial_t^2\right)\mathbf B&amp;=0,
+\end{aligned}
+</annotation></semantics></math></p>
+<p>其中</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>c</mi><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>ε</mi><mn>0</mn></msub></mrow></msqrt></mfrac><mo>=</mo><mn>299</mn><mspace width="0.167em"></mspace><mn>792</mn><mspace width="0.167em"></mspace><mn>458</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}=299\,792\,458\ \mathrm{m/s}.}</annotation></semantics></math></p>
+<p>對平面波
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐄</mi><mo>=</mo><msub><mi>𝐄</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mi>i</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>𝐤</mi><mo>⋅</mo><mi>𝐱</mi><mo>−</mo><mi>ω</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbf E=\mathbf E_0e^{i(\mathbf k\cdot\mathbf x-\omega t)}</annotation></semantics></math>，色散關係為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝐤</mi><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega^2=c^2|\mathbf k|^2.</annotation></semantics></math></p>
+<p>這顯示真空中的電磁波具有固定的傳播速率。要進一步推論<strong>所有慣性參考系</strong>皆測得相同的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，還必須要求
+Maxwell
+方程在各慣性系具有相同形式；單靠某一參考系的波動方程並不足夠。介質中的電磁響應可改變相速度與群速度，不與真空光速不變矛盾。</p>
+<h3 id="伽利略轉換為何不適用">4.2 伽利略轉換為何不適用？</h3>
+<p>在一維情形，令純量波動方程為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mi>∂</mi><mi>x</mi><mn>2</mn></msubsup><mo>−</mo><msup><mi>c</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><msubsup><mi>∂</mi><mi>t</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\left(\partial_x^2-c^{-2}\partial_t^2\right)f(x,t)=0.</annotation></semantics></math></p>
+<p>根據
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>t</mi><mi>′</mi><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x&#39;=x-vt,\ t&#39;=t</annotation></semantics></math>，鏈式法則給出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>x</mi></msub><mo>=</mo><msub><mi>∂</mi><mrow><mi>x</mi><mi>′</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>∂</mi><mi>t</mi></msub><mo>=</mo><msub><mi>∂</mi><mrow><mi>t</mi><mi>′</mi></mrow></msub><mo>−</mo><mi>v</mi><msub><mi>∂</mi><mrow><mi>x</mi><mi>′</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_x=\partial_{x&#39;},\qquad \partial_t=\partial_{t&#39;}-v\partial_{x&#39;}.</annotation></semantics></math></p>
+<p>因此波動算符轉為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>∂</mi><mrow><mi>x</mi><mi>′</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mfrac><mrow><mn>2</mn><mi>v</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><msub><mi>∂</mi><mrow><mi>t</mi><mi>′</mi></mrow></msub><msub><mi>∂</mi><mrow><mi>x</mi><mi>′</mi></mrow></msub><mo>−</mo><mfrac><mn>1</mn><msup><mi>c</mi><mn>2</mn></msup></mfrac><msubsup><mi>∂</mi><mrow><mi>t</mi><mi>′</mi></mrow><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left(1-\frac{v^2}{c^2}\right)\partial_{x&#39;}^2
++\frac{2v}{c^2}\partial_{t&#39;}\partial_{x&#39;}
+-\frac{1}{c^2}\partial_{t&#39;}^2.
+</annotation></semantics></math></p>
+<p>出現混合微分項，已不是原本的標準波動方程形式。相對性原理若同樣適用於電磁現象，就必須尋找不同於伽利略轉換的時空變換。</p>
+<h2 id="慣性參考系與狹義相對論的公設">5.
+慣性參考系與狹義相對論的公設</h2>
+<p><em>原課程 00:14:10–00:20:46</em></p>
+<h3 id="慣性參考系的操作性定義">5.1 慣性參考系的操作性定義</h3>
+<p>在平直時空中，若一個參考系中所有不受外力的自由測試粒子均作等速度直線運動，且空間座標採用不旋轉的笛卡兒軸、時間採用適當同步的理想時鐘，便可將其視為慣性參考系。</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msup><mi>d</mi><mn>2</mn></msup><mi>𝐱</mi></mrow><mrow><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">自由粒子，慣性系</mtext><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{d^2\mathbf x}{dt^2}=0\qquad (\text{自由粒子，慣性系}).</annotation></semantics></math></p>
+<p>相對加速度本身不足以判斷哪一方在加速。例如月台觀察到火車加速，也可能是月台本身在加速。理想加速度計測得的是固有加速度（proper
+acceleration）。在平直時空，慣性觀察者的固有加速度為零；加速或旋轉參考系則可能出現慣性力。</p>
+<p><strong>概念校訂：</strong>「沒有重力」不能單獨作為慣性系的充分定義。無重力的火箭仍然可以加速；廣義相對論中自由落體觀察者在足夠小的區域內可建立局部慣性系，但潮汐效應不能在有限的曲率區域完全消去。慣性力也不等於一切意義下的真實重力。</p>
+<h3 id="愛因斯坦的兩條公設">5.2 愛因斯坦的兩條公設</h3>
+<ol type="1">
+<li><strong>相對性原理：</strong>物理定律在所有慣性參考系中具有相同的形式，不存在可透過局部物理實驗辨認的特權慣性系。</li>
+<li><strong>真空光速不變原理：</strong>在每個慣性參考系中，真空中的光以相同速率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+傳播，與光源運動狀態無關。此處的單向光速採用標準 Einstein 同步。</li>
+</ol>
+<p>在標準教科書表述與愛因斯坦 1905
+年的論文中，這兩項皆可作為基本公設。如果先假定相對性原理適用於 Maxwell
+方程，再由真空波動方程確定
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，也可建立光速不變的論證。這是公設選取方式的差異，不能省略其背後的物理假設。</p>
+<p>對任一等速度運動的慣性系，另一個相對它作等速度直線運動、座標軸不旋轉的慣性系仍為慣性系。不同慣性系的轉換形成群；沿同一直線的速度組合一般遵循相對論速度合成律（第
+7 節）。</p>
+<h2 id="什麼是相對什麼是不變">6. 什麼是相對？什麼是不變？</h2>
+<p><em>原課程 00:20:54–00:24:05；00:44:32–00:45:24</em></p>
+<p>課程特別強調：相對論不是主張所有事物都相對，而是區分依賴參考系的量與不依賴參考系的物理結構。位置、時間座標、速度等數值可能因觀察者而不同；物理定律的協變性及某些量的不變性，才使不同參考系的描述能一致地指向同一物理世界。</p>
+<p>事件（event）是時空中的一個點，記為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>μ</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>t</mi><mo>,</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">X^\mu=(ct,x,y,z).</annotation></semantics></math></p>
+<p>不同慣性系對同一事件指派的座標不同。若選用度規符號慣例
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>+</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>−</mi><mo>,</mo><mi>−</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+,-,-,-)</annotation></semantics></math>，兩事件間的
+Minkowski 時空間隔為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>Δ</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mi>Δ</mi><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>Δ</mi><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>Δ</mi><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mi>Δ</mi><msup><mi>z</mi><mn>2</mn></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\Delta s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2.}</annotation></semantics></math></p>
+<p>在洛侖茲轉換下，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Delta s^2</annotation></semantics></math>
+不變。時間差及空間距離本身通常不具這種不變性，但它們按照特定方式組合後，得到與慣性參考系無關的量。</p>
+<p><strong>協變（covariance）與不變（invariance）應區分。</strong>
+物理定律在轉換後保持形式，稱為協變；某個量的數值在轉換後完全不變，稱為不變。例如電磁場的分量會改變，但
+Maxwell 方程的形式不變；時空間隔的數值也不變。</p>
+<h2 id="洛侖茲轉換數學推導編者補充">7.
+洛侖茲轉換：數學推導（編者補充）</h2>
+<p><em>對應原課程 00:37:09–00:44:06 的對稱性討論、00:45:42 與 00:49:08
+的推導預告；以下不是原影片已講授的推導。</em></p>
+<h3 id="由線性相對性與光速不變導出">7.1
+由線性、相對性與光速不變導出</h3>
+<p>考慮標準構型：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+相對
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math>
+方向以速度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+運動，兩座標原點在零時刻重合，軸向平行，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">|v|&lt;c</annotation></semantics></math>。時空均勻性以及慣性直線運動在不同慣性系仍為直線運動的要求，使標準座標間的變換可取為仿射變換；由原點重合條件，平移常數為零，故為線性變換。</p>
+<p>因
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+原點在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+中滿足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>v</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">x=vt</annotation></semantics></math>，可寫</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mi>′</mi><mo>=</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi><mo>+</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x&#39;=A(v)(x-vt),\qquad t&#39;=B(v)t+C(v)x.</annotation></semantics></math></p>
+<p>從共同原點發出的兩道光分別沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>c</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">x=ct</annotation></semantics></math>
+與
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>−</mi><mi>c</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">x=-ct</annotation></semantics></math>
+傳播。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+中也須滿足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mi>±</mi><mi>c</mi><mi>t</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x&#39;=\pm ct&#39;</annotation></semantics></math>。因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>+</mo><mi>c</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>c</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>−</mi><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>B</mi><mo>−</mo><mi>c</mi><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+A(c-v)&amp;=c(B+cC),\\
+A(-c-v)&amp;=-c(B-cC).
+\end{aligned}
+</annotation></semantics></math></p>
+<p>聯立可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>=</mo><mi>−</mi><mfrac><mrow><mi>A</mi><mi>v</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">B=A,\qquad C=-\frac{Av}{c^2}.</annotation></semantics></math></p>
+<p>故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mi>′</mi><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>v</mi><mi>x</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">x&#39;=A(v)(x-vt),\qquad t&#39;=A(v)\left(t-\frac{vx}{c^2}\right).</annotation></semantics></math></p>
+<p>相對性原理與空間各向同性要求逆變換具有相同形式，速度改為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">-v</annotation></semantics></math>，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(-v)=A(v)</annotation></semantics></math>。將正、逆變換連續作用於
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>′</mi><mo>+</mo><mi>v</mi><mi>t</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>A</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+x&amp;=A(-v)(x&#39;+vt&#39;)\\
+&amp;=A(v)^2\left(1-\frac{v^2}{c^2}\right)x.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>由恆等變換在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v=0</annotation></semantics></math>
+時連續延伸，取正根</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{A(v)=\gamma(v)=\frac{1}{\sqrt{1-v^2/c^2}}.}</annotation></semantics></math></p>
+<p>因此標準洛侖茲推進（Lorentz boost）為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>x</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>t</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>v</mi><mi>x</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mi>y</mi><mi>′</mi></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mi>′</mi><mo>=</mo><mi>z</mi><mi>.</mi></mtd></mtr></mtable></menclose><annotation encoding="application/x-tex">\boxed{\begin{aligned}
+x&#39;&amp;=\gamma(x-vt),\\
+t&#39;&amp;=\gamma\left(t-\frac{vx}{c^2}\right),\\
+y&#39;&amp;=y,\qquad z&#39;=z.
+\end{aligned}}</annotation></semantics></math></p>
+<p>橫向座標不變的對稱性理由見第 11 節。此處採標準符號
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma\geq1</annotation></semantics></math>，其倒數
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>γ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>=</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>β</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\gamma^{-1}=\sqrt{1-\beta^2}</annotation></semantics></math>
+才是小於或等於 1 的因子。這與原課程將小於 1 的縮減率稱為 gamma
+的記號不同。</p>
+<h3 id="時空間隔的不變性">7.2 時空間隔的不變性</h3>
+<p>令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta=\operatorname{diag}(1,-1,-1,-1)</annotation></semantics></math>。對四座標
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>μ</mi></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mi>t</mi><mo>,</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X^\mu=(ct,x,y,z)</annotation></semantics></math>，矩陣形式為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>′</mi><mo>=</mo><mi>Λ</mi><mi>X</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>Λ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>γ</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>γ</mi><mi>β</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mi>−</mi><mi>γ</mi><mi>β</mi></mtd><mtd columnalign="center" style="text-align: center"><mi>γ</mi></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+X&#39;=\Lambda X,\qquad
+\Lambda=\begin{pmatrix}
+\gamma&amp;-\gamma\beta&amp;0&amp;0\\
+-\gamma\beta&amp;\gamma&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}.
+</annotation></semantics></math></p>
+<p>直接驗算可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>Λ</mi><mi>T</mi></msup><mi>η</mi><mi>Λ</mi><mo>=</mo><mi>η</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\Lambda^T\eta\Lambda=\eta.</annotation></semantics></math></p>
+<p>因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>s</mi><msup><mi>′</mi><mn>2</mn></msup><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mi>Δ</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>T</mi></msup><mi>η</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Λ</mi><mi>Δ</mi><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Δ</mi><msup><mi>s</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta s&#39;^2=(\Lambda\Delta X)^T\eta(\Lambda\Delta X)=\Delta s^2.</annotation></semantics></math></p>
+<p>洛侖茲轉換不是任意修改時間與長度，而是保留 Minkowski
+度規的線性變換。連同時空平移，構成 Poincaré 變換。</p>
+<h3 id="速度合成與古典極限">7.3 速度合成與古典極限</h3>
+<p>將轉換式微分，得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><msub><mi>′</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>−</mo><mi>v</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>v</mi><msub><mi>u</mi><mi>x</mi></msub><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><msub><mi>′</mi><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>u</mi><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow></msub><mrow><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>v</mi><msub><mi>u</mi><mi>x</mi></msub><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">u&#39;_x=\frac{u_x-v}{1-vu_x/c^2},\qquad u&#39;_{y,z}=\frac{u_{y,z}}{\gamma(1-vu_x/c^2)}.</annotation></semantics></math></p>
+<p>當
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">u_x=c</annotation></semantics></math>
+時，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><msub><mi>′</mi><mi>x</mi></msub><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">u&#39;_x=c</annotation></semantics></math>；當
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>x</mi></msub><mo>=</mo><mi>−</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">u_x=-c</annotation></semantics></math>
+時，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><msub><mi>′</mi><mi>x</mi></msub><mo>=</mo><mi>−</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">u&#39;_x=-c</annotation></semantics></math>。相對速度的大小一般會改變，但自由粒子的等速度直線運動仍是等速度直線運動。當
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>/</mi><mi>c</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v/c\to0</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>x</mi><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">vx/c^2</annotation></semantics></math>
+在所考慮尺度下可忽略時，轉換回到伽利略形式。</p>
+<h2 id="同時性的相對性火車思想實驗">8. 同時性的相對性：火車思想實驗</h2>
+<p><em>原課程 00:24:09–00:27:17</em></p>
+<h3 id="火車參考系">8.1 火車參考系</h3>
+<p>設火車靜止長度為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>0</mn></msub><annotation encoding="application/x-tex">L_0</annotation></semantics></math>，火車系
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+中心位於
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&#39;=0</annotation></semantics></math>，兩端位於
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>′</mi><mo>=</mo><mi>±</mi><msub><mi>L</mi><mn>0</mn></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x&#39;=\pm L_0/2</annotation></semantics></math>。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&#39;=0</annotation></semantics></math>
+時由中心同時向兩側發出光脈衝。光速為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，因此抵達車頭事件
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+與抵達車尾事件
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+分別為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>:</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><msub><mi>′</mi><mi>F</mi></msub><mo>,</mo><mi>x</mi><msub><mi>′</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>L</mi><mn>0</mn></msub><mrow><mn>2</mn><mi>c</mi></mrow></mfrac><mo>,</mo><mfrac><msub><mi>L</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">F:\ (t&#39;_F,x&#39;_F)=\left(\frac{L_0}{2c},\frac{L_0}{2}\right),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>:</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><msub><mi>′</mi><mi>R</mi></msub><mo>,</mo><mi>x</mi><msub><mi>′</mi><mi>R</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>L</mi><mn>0</mn></msub><mrow><mn>2</mn><mi>c</mi></mrow></mfrac><mo>,</mo><mi>−</mi><mfrac><msub><mi>L</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">R:\ (t&#39;_R,x&#39;_R)=\left(\frac{L_0}{2c},-\frac{L_0}{2}\right).</annotation></semantics></math></p>
+<p>兩事件在火車系同時：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mi>′</mi><mo>=</mo><mi>t</mi><msub><mi>′</mi><mi>F</mi></msub><mo>−</mo><mi>t</mi><msub><mi>′</mi><mi>R</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t&#39;=t&#39;_F-t&#39;_R=0</annotation></semantics></math>。</p>
+<h3 id="月台參考系">8.2 月台參考系</h3>
+<p>火車沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">+x</annotation></semantics></math>
+以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v&gt;0</annotation></semantics></math>
+運動。將月台測得的火車長度記為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub><mi>/</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">L=L_0/\gamma</annotation></semantics></math>（第
+11 節推導）。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+時，車頭及車尾分別位於
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\pm L/2</annotation></semantics></math>。在月台系中光仍以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+傳播，故車頭與前進光脈衝相遇時</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msub><mi>t</mi><mi>F</mi></msub><mo>=</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo>+</mo><mi>v</mi><msub><mi>t</mi><mi>F</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">ct_F=\frac L2+vt_F,</annotation></semantics></math></p>
+<p>而車尾與反向光脈衝相遇時</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>c</mi><msub><mi>t</mi><mi>R</mi></msub><mo>=</mo><mi>−</mi><mfrac><mi>L</mi><mn>2</mn></mfrac><mo>+</mo><mi>v</mi><msub><mi>t</mi><mi>R</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">-ct_R=-\frac L2+vt_R.</annotation></semantics></math></p>
+<p>解得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>=</mo><mfrac><mi>L</mi><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>t</mi><mi>R</mi></msub><mo>=</mo><mfrac><mi>L</mi><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">t_F=\frac{L}{2(c-v)},\qquad t_R=\frac{L}{2(c+v)}.</annotation></semantics></math></p>
+<p>兩式中的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∓</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">c\mp v</annotation></semantics></math>
+是光與車端之間的<strong>距離閉合速率</strong>，不是月台系測得的光速。因
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">t_F&gt;t_R</annotation></semantics></math>，月台系判定光先抵達車尾，後抵達車頭。</p>
+<p>時間差為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><msub><mi>t</mi><mi>R</mi></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mi>v</mi></mrow><mrow><msup><mi>c</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>γ</mi><mfrac><mrow><mi>v</mi><msub><mi>L</mi><mn>0</mn></msub></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{t_F-t_R=\frac{Lv}{c^2-v^2}=\gamma\frac{vL_0}{c^2}.}</annotation></semantics></math></p>
+<p>也可直接使用逆洛侖茲轉換：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>t</mi><mi>′</mi><mo>+</mo><mfrac><mrow><mi>v</mi><mi>Δ</mi><mi>x</mi><mi>′</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi><mfrac><mrow><mi>v</mi><msub><mi>L</mi><mn>0</mn></msub></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta t=\gamma\left(\Delta t&#39;+\frac{v\Delta x&#39;}{c^2}\right)=\gamma\frac{vL_0}{c^2}.</annotation></semantics></math></p>
+<p>原課程以雷射觸發時鐘停止作為事件記錄的思想實驗。實際論證不必破壞時鐘，只需讓車頭、車尾的同步時鐘各自記錄光到達的局部事件。月台系亦以自己的同步時鐘網路記錄這兩個事件。兩組記錄的差異來自對同時性的不同定義，不是某組時鐘故障，也不是單純的視覺傳播延遲。</p>
+<h3 id="因果性是否被破壞">8.3 因果性是否被破壞？</h3>
+<p>上述兩事件之間</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>t</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>−</mi><msubsup><mi>L</mi><mn>0</mn><mn>2</mn></msubsup><mo>&lt;</mo><mn>0</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">\Delta s^2=c^2(\Delta t&#39;)^2-(\Delta x&#39;)^2=-L_0^2&lt;0,</annotation></semantics></math></p>
+<p>屬於空間型間隔（spacelike）。它們無法以不超光速的訊號直接連成因果鏈，所以其先後順序可依參考系改變。對具有因果聯繫的不同事件，若
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t&gt;0</annotation></semantics></math>
+且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>Δ</mi><mi>t</mi><mo>≥</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>Δ</mi><mi>𝐱</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">c\Delta t\geq|\Delta\mathbf x|</annotation></semantics></math>，則在保持時間方向的洛侖茲轉換下仍有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mi>′</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t&#39;&gt;0</annotation></semantics></math>。相對性不意味著因果次序任意顛倒。</p>
+<h2 id="什麼是時間時鐘事件與同步">9. 什麼是時間？時鐘、事件與同步</h2>
+<p><em>原課程 00:27:20–00:33:43；00:48:00–00:48:45</em></p>
+<p>原課程藉由「What is time?」與「What is the
+time?」的區別指出：時間的本體論問題不同於物理學中如何賦予事件時間座標的問題。物理學不必先回答所有形上學問題，便能建立可操作的測量程序。</p>
+<h3 id="時鐘網路與-einstein-同步">9.1 時鐘網路與 Einstein 同步</h3>
+<p>一個理想時鐘只能直接測量沿其世界線的時間。若要為分布在不同空間位置的事件指定共同的座標時間，須建立時鐘網路並規定同步方法。</p>
+<p>設靜止在同一慣性系的 A、B 兩個時鐘，A 在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>1</mn></msub><annotation encoding="application/x-tex">t_1</annotation></semantics></math>
+發出光訊號，B 收到後立即反射，A 在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>3</mn></msub><annotation encoding="application/x-tex">t_3</annotation></semantics></math>
+收回。Einstein 同步定義 B 的反射事件時間為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>t</mi><mi>B</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>3</mn></msub></mrow><mn>2</mn></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{t_B=\frac{t_1+t_3}{2}.}</annotation></semantics></math></p>
+<p>相應的雷達距離為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mn>3</mn></msub><mo>−</mo><msub><mi>t</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">d_{AB}=\frac{c(t_3-t_1)}{2}.</annotation></semantics></math></p>
+<p>這等價於在該參考系中採用雙向對稱的單程光傳播時間。由此可建構一系列同時性超平面。課堂所稱的「事件快照」可以理解為某一參考系的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow><annotation encoding="application/x-tex">t=\mathrm{const}</annotation></semantics></math>
+切片；它不是一張相機瞬間收到所有遠處光線的照片。</p>
+<p>選擇時間零點本身具有慣例性；時間原點平移
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>↦</mo><mi>t</mi><mo>+</mo><msub><mi>t</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">t\mapsto t+t_0</annotation></semantics></math>
+不改變時間差。對一條粒子軌跡，我們可在指定參考系以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐱</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf x(t)</annotation></semantics></math>
+描述其運動，但不同參考系將採用不同的時間與空間座標。</p>
+<h3 id="萊布尼茨時間的關係性與時間之箭">9.2
+萊布尼茨、時間的關係性與時間之箭</h3>
+<p>萊布尼茨的關係論將時間理解為事物變化與事件先後關係，而非獨立於一切物質現象的絕對容器。原課程以三個球的構型復原及全宇宙分子逆向運動為例，討論是否能辨認時間流逝。</p>
+<p>物理上，系統返回同一可觀測構型，不等於經過的固有時間為零；兩個事件可以擁有相同空間構型，仍是不同的時空事件。時間反演對稱性也不等同於時間座標停止或倒退。例如對時間反演對稱的古典
+Hamilton
+系統，若所有動量反號，且外場等條件也按時間反演規則處理，理想運動可沿原軌跡逆向演化。熱力學時間之箭則涉及統計力學、熵與初始條件，不能僅由狹義相對論推得。</p>
+<h3 id="測量時間與看見時間">9.3 測量時間與看見時間</h3>
+<p>若事件在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>t</mi><mi>e</mi></msub><mo>,</mo><msub><mi>𝐱</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t_e,\mathbf x_e)</annotation></semantics></math>
+發生，而位於固定位置
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐱</mi><mi>o</mi></msub><annotation encoding="application/x-tex">\mathbf x_o</annotation></semantics></math>
+的觀察者於
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>o</mi></msub><annotation encoding="application/x-tex">t_o</annotation></semantics></math>
+接收其光訊號，真空中有</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>o</mi></msub><mo>=</mo><msub><mi>t</mi><mi>e</mi></msub><mo>+</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>𝐱</mi><mi>o</mi></msub><mo>−</mo><msub><mi>𝐱</mi><mi>e</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>c</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">t_o=t_e+\frac{|\mathbf x_o-\mathbf x_e|}{c}.</annotation></semantics></math></p>
+<p>因此接收時間不一定等於事件時間。相對論中的座標測量是經同步或傳播時間校正後對事件的指派，不應與肉眼所見的外觀混淆。光行時效應完全可以用狹義相對論處理，只是它與同時性、時間膨脹及長度收縮的標準定義不同。</p>
+<h2 id="時間膨脹固有時間與雙生子悖論">10.
+時間膨脹、固有時間與雙生子悖論</h2>
+<p><em>原課程 00:14:10–00:15:03；00:34:03–00:37:02</em></p>
+<h3 id="移動時鐘的讀數">10.1 移動時鐘的讀數</h3>
+<p>設一個時鐘在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+系靜止，兩次刻度事件具有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mi>′</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta x&#39;=0</annotation></semantics></math>。在其自身靜止系測得的時間差稱為固有時間（proper
+time），記為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>τ</mi><mo>=</mo><mi>Δ</mi><mi>t</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">\Delta\tau=\Delta t&#39;</annotation></semantics></math>。</p>
+<p>由逆洛侖茲轉換可知</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>t</mi><mi>′</mi><mo>+</mo><mfrac><mrow><mi>v</mi><mi>Δ</mi><mi>x</mi><mi>′</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi><mi>Δ</mi><mi>τ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta t=\gamma\left(\Delta t&#39;+\frac{v\Delta x&#39;}{c^2}\right)=\gamma\Delta\tau.</annotation></semantics></math></p>
+<p>故</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>Δ</mi><mi>τ</mi><mo>=</mo><mi>Δ</mi><mi>t</mi><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></msqrt><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>t</mi></mrow><mi>γ</mi></mfrac><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\Delta\tau=\Delta t\sqrt{1-\frac{v^2}{c^2}}=\frac{\Delta t}{\gamma}.}</annotation></semantics></math></p>
+<p>這就是時間膨脹。對月台系而言，一個移動時鐘在兩次刻度間累積的固有時間，小於月台系對相同兩事件指派的座標時間差。</p>
+<p>同理，火車系也判定月台系中運動的時鐘較慢。這不是矛盾，因為兩方比較的是不同的事件組合，並使用不同的遠距同步時鐘網路。每個理想時鐘在自身局部靜止系中皆正常運作。</p>
+<h3 id="光鐘推導">10.2 光鐘推導</h3>
+<p>設光鐘由相距
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+的兩面平行反射鏡構成，鏡面連線垂直於運動方向。在光鐘靜止系中，光單程所需時間為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>τ</mi><mo>=</mo><mi>h</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta\tau=h/c</annotation></semantics></math>。在月台系中，光鐘橫向移動距離為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">v\Delta t</annotation></semantics></math>，光的路徑長為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">c\Delta t</annotation></semantics></math>，由畢氏定理</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mn>2</mn></msup><mi>Δ</mi><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><msup><mi>h</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mi>Δ</mi><msup><mi>t</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">c^2\Delta t^2=h^2+v^2\Delta t^2.</annotation></semantics></math></p>
+<p>解得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mi>γ</mi><mi>h</mi><mi>/</mi><mi>c</mi><mo>=</mo><mi>γ</mi><mi>Δ</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\Delta t=\gamma h/c=\gamma\Delta\tau</annotation></semantics></math>。這不是特定齒輪或光鐘機制變慢，而是所有理想時鐘在相同世界線上都測得同樣的固有時間（忽略裝置非理想效應）。</p>
+<h3 id="一般世界線與雙生子問題">10.3 一般世界線與雙生子問題</h3>
+<p>由時空度規，對任一類時世界線，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mn>2</mn></msup><mi>d</mi><msup><mi>τ</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mi>d</mi><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mi>d</mi><msup><mi>𝐱</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">c^2d\tau^2=c^2dt^2-d\mathbf x^2,</annotation></semantics></math></p>
+<p>所以</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>τ</mi><mo>=</mo><msubsup><mo>∫</mo><msub><mi>t</mi><mi>i</mi></msub><msub><mi>t</mi><mi>f</mi></msub></msubsup><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">|</mo><mi>𝐮</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></msqrt><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{\tau=\int_{t_i}^{t_f}\sqrt{1-\frac{|\mathbf u(t)|^2}{c^2}}\,dt.}</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐮</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi><mi>𝐱</mi><mi>/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\mathbf u(t)=d\mathbf x/dt</annotation></semantics></math>
+是該世界線相對所選慣性系的速度。這個積分的值不依賴用哪個慣性座標描述同一世界線。</p>
+<p>雙生子 A 留在近似慣性的地球系，B 以速率
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+出發後折返。理想化忽略短暫轉向時間及重力，若地球系測得總往返時間為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>，則</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>A</mi></msub><mo>=</mo><mi>T</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>τ</mi><mi>B</mi></msub><mo>=</mo><mi>T</mi><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">\tau_A=T,\qquad \tau_B=T\sqrt{1-\frac{v^2}{c^2}}.</annotation></semantics></math></p>
+<p>例如
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0.8</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">v=0.8c</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">T=10</annotation></semantics></math>
+年，則
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>5</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\gamma=5/3</annotation></semantics></math>，旅行者累積
+6 年，留在地球的雙生子累積 10 年，相差 4 年。</p>
+<p>兩人不是沿著相同類型的世界線在運動：在理想化模型中，A 始終保持慣性，B
+在折返時改變速度與共動慣性系。兩條世界線具有相同起點與終點，卻有不同的固有時間。在
+Minkowski
+時空中，連接兩個類時分離事件的直線慣性世界線具有最大的固有時間。這個幾何事實才是年齡差的核心，不能簡化為加速度直接造成時鐘變慢。狹義相對論足以處理此理想化問題，無須引入廣義相對論。</p>
+<p>原課程偏好「時鐘走慢」而非含糊的「時間變慢」，是一種強調實驗操作的表述。更精確地說，固有時間是世界線的幾何長度，並由理想時鐘讀數實現；它不是任意的機械時計誤差。物理學中的時間膨脹一詞在明確指定事件與參考系時是嚴謹且有意義的。</p>
+<h2 id="長度收縮橫向不變性與慣性運動">11.
+長度收縮、橫向不變性與慣性運動</h2>
+<p><em>原課程 00:37:09–00:44:06；00:46:01–00:47:16</em></p>
+<h3 id="如何定義運動物體的長度">11.1 如何定義運動物體的長度？</h3>
+<p>設尺在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+中靜止，兩端點固定在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>′</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&#39;_1=0</annotation></semantics></math>
+與
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mi>′</mi><mn>2</mn></msub><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">x&#39;_2=L_0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>0</mn></msub><annotation encoding="application/x-tex">L_0</annotation></semantics></math>
+稱為固有長度（proper length）。在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+中測量此尺的長度，必須在 <strong>同一個
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+座標時間</strong> 記錄兩個端點的位置，即
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t=0</annotation></semantics></math>。</p>
+<p>由洛侖茲轉換</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mi>′</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>x</mi><mo>−</mo><mi>v</mi><mi>Δ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi><mi>Δ</mi><mi>x</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta x&#39;=\gamma(\Delta x-v\Delta t)=\gamma\Delta x.</annotation></semantics></math></p>
+<p>由於尺兩端在自身系中靜止，即使兩端的測量事件在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">S&#39;</annotation></semantics></math>
+中不同時，仍有
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mi>′</mi><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\Delta x&#39;=L_0</annotation></semantics></math>。因此</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>L</mi><mo>=</mo><mfrac><msub><mi>L</mi><mn>0</mn></msub><mi>γ</mi></mfrac><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub><msqrt><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mi>v</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></msqrt><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{L=\frac{L_0}{\gamma}=L_0\sqrt{1-\frac{v^2}{c^2}}.}</annotation></semantics></math></p>
+<p>不同參考系取用不同的同時性切片來定義長度，故移動尺測得的長度較短，不需要假設尺受到機械壓縮。若將尺從加速過程帶到新速度，可能另外存在真實的彈性形變，須依物體的力學模型求解；這不是上述運動學長度收縮公式本身。</p>
+<h3 id="為何橫向長度不收縮">11.2 為何橫向長度不收縮？</h3>
+<p>原課程以兩個觀察者在玻璃上劃線，比較垂直方向的高度，提出相對性與空間各向同性的要求。數學上，在標準構型中，因運動沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+軸，且
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">y,z</annotation></semantics></math>
+軸方向沒有被額外指定，橫向平面在無附加旋轉的推進下只能具有共同的尺度因子
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(v)</annotation></semantics></math>：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>y</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mi>′</mi><mo>=</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>z</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">y&#39;=k(v)y,\qquad z&#39;=k(v)z.</annotation></semantics></math></p>
+<p>相對性要求逆變換的尺度因子為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(-v)</annotation></semantics></math>，因此
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k(v)k(-v)=1</annotation></semantics></math>。空間各向同性使得
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(v)=k(-v)</annotation></semantics></math>，再由連續性及
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k(0)=1</annotation></semantics></math>
+得到</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><menclose notation="box"><mrow><mi>y</mi><mi>′</mi><mo>=</mo><mi>y</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>z</mi><mi>′</mi><mo>=</mo><mi>z</mi><mi>.</mi></mrow></menclose></mrow><annotation encoding="application/x-tex">k(v)=1,\qquad \boxed{y&#39;=y,\quad z&#39;=z.}</annotation></semantics></math></p>
+<p>也可以由時空度規不變直接推出橫向尺度因子為
+1。這個結論適用於座標軸平行、沒有額外空間旋轉的標準 Lorentz
+boost；一般洛侖茲變換可包含旋轉。空間均勻性（homogeneity）是指平移不改變物理定律，各向同性（isotropy）則指旋轉不改變物理定律，兩者不能混為一談。</p>
+<h3 id="速度和能量並不是不變數值">11.3 速度和能量並不是不變數值</h3>
+<p>原課程提到等速度運動不應在另一慣性系中變成無故加速，這個要求是正確的。但不同慣性系所測得的速度大小、方向與能量可以不同；重要的是若一個自由粒子的速度在某慣性系中為常數，轉換後也應為常數。</p>
+<p>對質量為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+的自由粒子，四動量定義為</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mi>μ</mi></msup><mo>=</mo><mi>m</mi><mfrac><mrow><mi>d</mi><msup><mi>X</mi><mi>μ</mi></msup></mrow><mrow><mi>d</mi><mi>τ</mi></mrow></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>E</mi><mi>c</mi></mfrac><mo>,</mo><mi>𝐩</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">P^\mu=m\frac{dX^\mu}{d\tau}=\left(\frac Ec,\mathbf p\right),</annotation></semantics></math></p>
+<p>其中
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mi>γ</mi><mi>u</mi></msub><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E=\gamma_u mc^2</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝐩</mi><mo>=</mo><msub><mi>γ</mi><mi>u</mi></msub><mi>m</mi><mi>𝐮</mi></mrow><annotation encoding="application/x-tex">\mathbf p=\gamma_u m\mathbf u</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>u</mi></msub><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\gamma_u=(1-u^2/c^2)^{-1/2}</annotation></semantics></math>。四動量平方不變：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msup><mi>E</mi><mn>2</mn></msup><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup><msup><mi>c</mi><mn>2</mn></msup><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup><msup><mi>c</mi><mn>4</mn></msup><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">\boxed{E^2-p^2c^2=m^2c^4.}</annotation></semantics></math></p>
+<p>對沿
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+方向的 boost，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mi>′</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>E</mi><mo>−</mo><mi>v</mi><msub><mi>p</mi><mi>x</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>p</mi><msub><mi>′</mi><mi>x</mi></msub><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mi>x</mi></msub><mo>−</mo><mfrac><mrow><mi>v</mi><mi>E</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">E&#39;=\gamma(E-vp_x),\qquad p&#39;_x=\gamma\left(p_x-\frac{vE}{c^2}\right).</annotation></semantics></math></p>
+<p>若封閉系統在一慣性系滿足總四動量守恆，經線性洛侖茲轉換後仍守恆。這不表示能量數值在各系中相等；也不能因速度大小轉換而推論能量會無限增加。上述四動量是為了釐清課堂的能量守恆論證而補充。</p>
+<h3 id="剛體與光學外觀">11.4 剛體與光學外觀</h3>
+<p>相對論不容許可以瞬間傳遞機械作用的絕對剛體；材料內的擾動傳播必須遵守因果性。對一根保持靜止或作整體慣性運動且固有長度固定的尺，以上長度收縮論證完全適用。若討論加速中的剛體，則需使用較嚴謹的
+Born rigidity
+等概念，並非所有點都能任意採用相同的加速歷程而維持固有距離。</p>
+<p>同樣，照片中的移動物體也不必呈現單純的幾何壓扁，因為不同部位的光在不同時間發出才會同時抵達相機。這屬於光行時與相對論光學（如
+Terrell–Penrose
+效應），不應與同一參考系同一座標時間下測得的長度混淆。</p>
+<h2 id="統整相對量不變量與因果結構">12.
+統整：相對量、不變量與因果結構</h2>
+<p><em>原課程 00:44:32–00:48:45；編者綜合</em></p>
+<p>狹義相對論統一了空間和時間，但並未消除可觀測的絕對結構。在平直時空中，物理定律須依照洛侖茲協變性建立，時空間隔提供比較事件之間幾何關係的不變量，固有時間提供比較世界線的物理量。</p>
+<table>
+<thead>
+<tr class="header">
+<th>概念</th>
+<th>依賴慣性參考系？</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>事件的座標
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>,</mo><mi>𝐱</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(t,\mathbf x)</annotation></semantics></math></td>
+<td>是</td>
+<td>同一事件的不同座標描述</td>
+</tr>
+<tr class="even">
+<td>兩事件的座標時間差
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math></td>
+<td>是</td>
+<td>空間型事件的同時性也相對</td>
+</tr>
+<tr class="odd">
+<td>移動物體的測量長度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></td>
+<td>是</td>
+<td>必須指定同時性切片</td>
+</tr>
+<tr class="even">
+<td>速度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐮</mi><annotation encoding="application/x-tex">\mathbf u</annotation></semantics></math>
+與能量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math></td>
+<td>是</td>
+<td>遵循相應的洛侖茲變換</td>
+</tr>
+<tr class="odd">
+<td>真空光速
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math></td>
+<td>否</td>
+<td>標準慣性座標中皆相同</td>
+</tr>
+<tr class="even">
+<td>時空間隔
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msup><mi>s</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\Delta s^2</annotation></semantics></math></td>
+<td>否</td>
+<td>度規不變量</td>
+</tr>
+<tr class="odd">
+<td>固有時間
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math></td>
+<td>否</td>
+<td>對同一條指定世界線而言不變</td>
+</tr>
+<tr class="even">
+<td>靜止質量
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math></td>
+<td>否</td>
+<td>由四動量平方決定</td>
+</tr>
+<tr class="odd">
+<td>物理定律的協變形式</td>
+<td>否</td>
+<td>各慣性系使用同一形式的定律</td>
+</tr>
+</tbody>
+</table>
+<p>原課程結尾強調的「在相對之中尋找絕對」可精確表達為：物理觀察依賴座標系，然而不同座標描述受共同的幾何結構與變換定律約束。這些不變量使理論具有明確而可檢驗的預測。</p>
+<h2 id="附錄-a.-原課程的重要用語與物理校訂">附錄 A.
+原課程的重要用語與物理校訂</h2>
+<p>以下列出易造成誤解的口語說法；這些校訂是編者的補充，不改動另一份完整逐字稿。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>原課程時間</th>
+<th>需要釐清的問題</th>
+<th>嚴謹表述</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00:00:22</td>
+<td>狹義相對論與重力</td>
+<td>平直時空理論仍可處理加速運動；重力曲率須由廣義相對論描述。</td>
+</tr>
+<tr class="even">
+<td>00:01:49</td>
+<td>以太非常重、緻密</td>
+<td>波速取決於介質的彈性及慣性等物理量，不能單憑密度推出。</td>
+</tr>
+<tr class="odd">
+<td>00:06:12</td>
+<td>將
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">c+v</annotation></semantics></math>
+稱為回程時間</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">c+v</annotation></semantics></math>
+是古典以太假說中的速率，回程時間為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>ℓ</mo><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell/(c+v)</annotation></semantics></math>。</td>
+</tr>
+<tr class="even">
+<td>00:07:38</td>
+<td>沒有干涉條紋</td>
+<td>實驗未發現預期的條紋位移，而非無條紋。</td>
+</tr>
+<tr class="odd">
+<td>00:11:56–00:12:48</td>
+<td>Maxwell 方程直接推出各系光速不變</td>
+<td>還要要求方程在各慣性系保持形式。</td>
+</tr>
+<tr class="even">
+<td>00:15:09</td>
+<td>光速不變不是基本公設</td>
+<td>標準愛因斯坦表述包含兩條公設；可用其他等效假設架構表述。</td>
+</tr>
+<tr class="odd">
+<td>00:17:24–00:18:38</td>
+<td>無重力即慣性系</td>
+<td>應以自由粒子運動、固有加速度及非旋轉座標等條件判斷。</td>
+</tr>
+<tr class="even">
+<td>00:24:19–00:26:11</td>
+<td>火車長度在兩參考系共用
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></td>
+<td>須區分靜止長度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>0</mn></msub><annotation encoding="application/x-tex">L_0</annotation></semantics></math>
+與月台長度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>L</mi><mn>0</mn></msub><mi>/</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">L=L_0/\gamma</annotation></semantics></math>。</td>
+</tr>
+<tr class="odd">
+<td>00:31:00</td>
+<td>觀察全宇宙快照</td>
+<td>以同步時鐘網路定義同時性超平面，不是實際的單張照片。</td>
+</tr>
+<tr class="even">
+<td>00:33:19</td>
+<td>任兩個事件都可在其他系同時</td>
+<td>只有空間型分離的兩個不同事件可以在某慣性系同時。</td>
+</tr>
+<tr class="odd">
+<td>00:35:58</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma&lt;1</annotation></semantics></math></td>
+<td>標準洛侖茲因子
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma\geq1</annotation></semantics></math>，縮減因子為
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">1/\gamma</annotation></semantics></math>。</td>
+</tr>
+<tr class="even">
+<td>00:41:17</td>
+<td>均勻性與方向對稱</td>
+<td>方向等價是各向同性；位置等價是均勻性。</td>
+</tr>
+<tr class="odd">
+<td>00:43:15–00:44:00</td>
+<td>改變速度大小會破壞能量守恆</td>
+<td>速度、能量可隨參考系變化；守恆律仍協變。</td>
+</tr>
+<tr class="even">
+<td>00:44:06</td>
+<td>由光速不變直接判定鐘尺同向縮減</td>
+<td>鐘慢與尺縮需分別指定事件組合，再由洛侖茲轉換推導。</td>
+</tr>
+<tr class="odd">
+<td>00:48:10</td>
+<td>光傳播延遲不在狹義相對論內</td>
+<td>可由狹義相對論精確描述，只是不同於標準座標測量。</td>
+</tr>
+</tbody>
+</table>
+<p>原課程 00:49:01–00:49:57
+的課務安排與結語不含新的物理論證，故不納入教材正文；全部原話保留於第一份完整行文版。</p>
+<h2 id="附錄-b.-自我檢驗與計算練習編者補充">附錄 B.
+自我檢驗與計算練習（編者補充）</h2>
+<p><strong>問題 1：</strong> 一列火車的固有長度為 300 m，以
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0.6</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">v=0.6c</annotation></semantics></math>
+運動。月台測得其長度為何？若火車中心發出雙向光脈衝，月台測得光抵達兩端的時間差為何？</p>
+<p>解：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">\gamma=1.25</annotation></semantics></math>，故
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>240</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">L=240\,\mathrm m</annotation></semantics></math>，且</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>F</mi></msub><mo>−</mo><msub><mi>t</mi><mi>R</mi></msub><mo>=</mo><mi>γ</mi><mfrac><mrow><mi>v</mi><msub><mi>L</mi><mn>0</mn></msub></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mn>225</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><mi>c</mi></mfrac><mo>≃</mo><mn>0.751</mn><mspace width="0.167em"></mspace><mi>μ</mi><mi mathvariant="normal">s</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">t_F-t_R=\gamma\frac{vL_0}{c^2}=\frac{225\,\mathrm m}{c}\simeq0.751\,\mu\mathrm s.</annotation></semantics></math></p>
+<p><strong>問題 2：</strong> 在
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+系有兩個事件滿足
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mn>600</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\Delta x=600\,\mathrm m</annotation></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mn>1</mn><mspace width="0.167em"></mspace><mi>μ</mi><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">\Delta t=1\,\mu\mathrm s</annotation></semantics></math>（<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>y</mi><mo>=</mo><mi>Δ</mi><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta y=\Delta z=0</annotation></semantics></math>）。是否存在慣性系使兩事件同時？</p>
+<p>解：<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>Δ</mi><mi>t</mi><mo>≃</mo><mn>300</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mo>&lt;</mo><mn>600</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">c\Delta t\simeq300\,\mathrm m&lt;600\,\mathrm m</annotation></semantics></math>，故間隔為空間型。令
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mi>′</mi><mo>=</mo><mi>γ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mi>t</mi><mo>−</mo><mi>v</mi><mi>Δ</mi><mi>x</mi><mi>/</mi><msup><mi>c</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\Delta t&#39;=\gamma(\Delta t-v\Delta x/c^2)=0</annotation></semantics></math>，可得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><msup><mi>c</mi><mn>2</mn></msup><mi>Δ</mi><mi>t</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>≃</mo><mn>0.500</mn><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">v=\frac{c^2\Delta t}{\Delta x}\simeq0.500c.</annotation></semantics></math></p>
+<p>這個速度小於光速，因此存在這樣的慣性系。若事件為時間型或光型分離，則不可能由合法的慣性系變換使不同事件同時。</p>
+<p><strong>問題 3：</strong> 若兩艘太空船沿同一直線相向以地球系速度
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">0.8c</annotation></semantics></math>
+與
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.8</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">-0.8c</annotation></semantics></math>
+運動，其中一艘測得另一艘的速率為何？</p>
+<p>解：相對論速度合成給出</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>u</mi><mi>′</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mfrac><mrow><mn>1.6</mn><mi>c</mi></mrow><mrow><mn>1</mn><mo>+</mo><mn>0.64</mn></mrow></mfrac><mo>=</mo><mfrac><mn>40</mn><mn>41</mn></mfrac><mi>c</mi><mo>≃</mo><mn>0.976</mn><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">|u&#39;|=\frac{1.6c}{1+0.64}=\frac{40}{41}c\simeq0.976c.</annotation></semantics></math></p>
+<p>不能使用伽利略加法得到超光速的
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.6</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">1.6c</annotation></semantics></math>。</p>
+<h2 id="延伸閱讀">延伸閱讀</h2>
+<p>以下為補充學習的經典文獻與教材建議，並非聲稱原講者引用了這些書目。</p>
+<ul>
+<li>A. Einstein, <em>Zur Elektrodynamik bewegter Körper</em>, Annalen
+der Physik (1905)：原始相對性原理、光速公設、同步與轉換。</li>
+<li>E. F. Taylor and J. A. Wheeler, <em>Spacetime Physics</em>, 2nd
+ed.：事件、時空間隔、固有時間與時空圖。</li>
+<li>W. Rindler, <em>Introduction to Special Relativity</em>, 2nd
+ed.：慣性系、洛侖茲群、相對論運動學與幾何。</li>
+<li>D. J. Griffiths, <em>Introduction to Electrodynamics</em>：真空
+Maxwell 方程、電磁波及電磁學的相對論結構。</li>
+</ul>
+</body>
+</html>
